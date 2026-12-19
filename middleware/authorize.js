@@ -1,7 +1,8 @@
 export function authorizeModification(req, res, next) {
   if (
     (req.user.role !== 'parent' && req.user.role !== 'child') ||
-    (req.user.role === 'child' && Number(req.params.userId) !== req.user.id)
+    (req.user.role === 'child' &&
+      Number(req.params.userId) !== Number(req.user.id))
   ) {
     return res.status(403).json({ error: 'Access denied' })
   }
